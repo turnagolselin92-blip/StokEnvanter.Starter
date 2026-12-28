@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Stok Yönetimi</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f3f6fb;
+                color: #243247;
+            }
+
+            header {
+                background: linear-gradient(135deg, #123b70, #2874ad);
+                color: white;
+                padding: 25px 35px;
+            }
+
+                header h2 {
+                    margin: 0;
+                    font-weight: 800;
+                    letter-spacing: 0.3px;
+                }
+
+            nav {
+                background: white;
+                padding: 18px 35px;
+                box-shadow: 0 2px 8px #00000012;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 16px;
+            }
+
+                nav a {
+                    color: #174d88;
+                    background: #f0f5fc;
+                    text-decoration: none;
+                    font-weight: 700;
+                    padding: 12px 22px;
+                    border: 1px solid #dce8f6;
+                    border-radius: 10px;
+                    transition: 0.2s;
+                }
+
+                    nav a:hover {
+                        color: white;
+                        background: #174a7e;
+                        border-color: #174a7e;
+                        transform: translateY(-2px);
+                    }
+
+            .user-panel {
+                background: white;
+                padding: 14px 35px;
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                box-shadow: 0 3px 10px #00000008;
+            }
+
+            .user-box {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                background: #f0f5fc;
+                border: 1px solid #dce8f6;
+                padding: 10px 14px;
+                border-radius: 12px;
+            }
+
+            .user-icon {
+                width: 40px;
+                height: 40px;
+                background: #174a7e;
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 19px;
+                font-weight: bold;
+            }
+
+            .user-welcome {
+                color: #718096;
+                font-size: 12px;
+                margin-bottom: 3px;
+            }
+
+            .user-name {
+                color: #17365d;
+                font-size: 14px;
+                font-weight: 800;
+            }
+
+            .logout-button {
+                background: #fdeaea;
+                color: #bd3434;
+                border: 1px solid #f5cccc;
+                border-radius: 8px;
+                padding: 9px 14px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+                .logout-button:hover {
+                    background: #bd3434;
+                    color: white;
+                }
+
+            .login-link {
+                display: inline-block;
+                background: #174a7e;
+                color: white;
+                text-decoration: none;
+                padding: 11px 18px;
+                border-radius: 9px;
+                font-weight: 700;
+                transition: 0.2s;
+            }
+
+                .login-link:hover {
+                    background: #12365d;
+                    color: white;
+                    text-decoration: none;
+                }
+
+            main {
+                max-width: 1200px;
+                margin: 30px auto;
+                padding: 25px;
+                background: white;
+                border-radius: 14px;
+                min-height: 400px;
+                box-shadow: 0 4px 15px #00000008;
+            }
+
+            footer {
+                background: #17365d;
+                color: white;
+                padding: 30px;
+                margin-top: 40px;
+            }
+
+            .footer-content {
+                display: flex;
+                justify-content: space-around;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+                .footer-content h4 {
+                    margin-bottom: 10px;
+                }
+
+                .footer-content p {
+                    color: #dce7f5;
+                }
+
+            footer hr {
+                border-color: #ffffff40;
+                margin: 20px 0;
+            }
+
+            .footer-bottom {
+                text-align: center;
+                margin-bottom: 0;
+            }
+
+            @@media (max-width: 600px) {
+                header {
+                    padding: 22px 18px;
+                }
+
+                    header h2 {
+                        font-size: 21px;
+                    }
+
+                nav {
+                    padding: 15px 18px;
+                    gap: 15px;
+                }
+
+                .user-panel {
+                    padding: 12px 15px;
+                }
+
+                .user-box {
+                    width: 100%;
+                    flex-wrap: wrap;
+                }
+
+                .logout-button {
+                    margin-left: auto;
+                }
+
+                main {
+                    margin: 15px;
+                    padding: 15px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Stok ve Envanter Yönetim Sistemi</h2>
+    </header>
+
+    <nav>
+        <a asp-controller="Products" asp-action="Index">Ürünler</a>
+        <a asp-controller="Categories" asp-action="Index">Kategoriler</a>
+        <a asp-controller="StokMovements" asp-action="Index">Stok Hareketleri</a>
+    </nav>
+
+    <div class="user-panel">
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <div class="user-box">
+
+                <div class="user-icon">
+                    👤
+                </div>
+
+                <div>
+                    <div class="user-welcome">Hoş geldiniz!</div>
+                    <div class="user-name">
+                        @(User.Identity.Name ?? "Kullanıcı")
+                    </div>
+                </div>
+
+                <form asp-controller="Account"
+                      asp-action="Logout"
+                      method="post"
+                      style="display:inline; margin:0;">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit" class="logout-button">
+                        ↪ Çıkış Yap
+                    </button>
+
+                </form>
+
+            </div>
+        }
+        else
+        {
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="login-link">
+                Giriş Yap / Kayıt Ol
+            </a>
+        }
+
+    </div>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <footer>
+        <div class="footer-content">
+
+            <div>
+                <h4>İletişim</h4>
+                <p>Adres: İzmir / Türkiye</p>
+            </div>
+
+            <div>
+                <h4>E-posta</h4>
+                <p>info@Stokenvanter.com</p>
+            </div>
+
+            <div>
+                <h4>Telefon</h4>
+                <p>+90 232 123 45 67</p>
+            </div>
+
+        </div>
+
+        <hr />
+
+        <p class="footer-bottom">
+            &copy; 2026 Stok ve Envanter Yönetim Sistemi.
+        </p>
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

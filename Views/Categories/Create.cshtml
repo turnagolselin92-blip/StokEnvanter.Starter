@@ -1,0 +1,162 @@
+﻿@model StokEnvanter.Starter.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Ekle";
+}
+
+<style>
+    .category-create-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 35px 15px;
+        border-radius: 18px;
+    }
+
+    .category-create-card {
+        max-width: 600px;
+        margin: 25px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .category-create-icon {
+        width: 58px;
+        height: 58px;
+        background: #e8f1fb;
+        color: #174a7e;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .category-create-card h2 {
+        color: #17365d;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .category-create-description {
+        color: #718096;
+        margin-bottom: 28px;
+        font-size: 14px;
+    }
+
+    .category-create-card .form-label {
+        color: #17365d;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .category-create-card .form-control {
+        border: 1px solid #d8e2ef;
+        border-radius: 9px;
+        padding: 12px 14px;
+        min-height: 48px;
+    }
+
+        .category-create-card .form-control:focus {
+            border-color: #2874ad;
+            box-shadow: 0 0 0 3px rgba(40, 116, 173, 0.12);
+        }
+
+    .category-create-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+    .btn-category-save {
+        background: #174a7e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+        .btn-category-save:hover {
+            background: #12365d;
+            color: white;
+        }
+
+    .btn-category-cancel {
+        background: #edf1f6;
+        color: #35445a;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+        .btn-category-cancel:hover {
+            background: #dfe7f1;
+            color: #17365d;
+        }
+
+    @@media (max-width: 576px) {
+        .category-create-card {
+            padding: 23px;
+        }
+
+        .category-create-buttons {
+            flex-direction: column;
+        }
+
+            .category-create-buttons a,
+            .category-create-buttons button {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="category-create-page">
+
+        <div class="category-create-card">
+
+            <div class="category-create-icon">
+                📁
+            </div>
+
+            <h2>Yeni Kategori Ekle</h2>
+
+            <p class="category-create-description">
+                Ürünlerinizi daha düzenli yönetmek için yeni bir kategori oluşturun.
+            </p>
+
+            <form asp-action="Create" method="post">
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">
+                        Kategori Adı
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Örn: Elektronik" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="category-create-buttons">
+                    <button type="submit" class="btn btn-category-save">
+                        ✓ Kategoriyi Kaydet
+                    </button>
+
+                    <a asp-action="Index" class="btn btn-category-cancel">
+                        ← Geri Dön
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

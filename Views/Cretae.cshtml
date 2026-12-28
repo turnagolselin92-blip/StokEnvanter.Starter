@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Stok Giriş / Çıkış";
+}
+
+<h2>Stok Giriş / Çıkış</h2>
+
+<div class="card p-4 shadow-sm">
+    <form asp-action="Create" method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label class="form-label">Ürün Seç</label>
+            <select name="productId"
+                    asp-items="ViewBag.Products"
+                    class="form-select"
+                    required>
+                <option value="">Ürün seçiniz</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">İşlem Türü</label>
+            <select name="movementType" class="form-select" required>
+                <option value="">İşlem seçiniz</option>
+                <option value="Giriş">Stok Girişi</option>
+                <option value="Çıkış">Stok Çıkışı</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Miktar</label>
+            <input type="number"
+                   name="quantity"
+                   class="form-control"
+                   min="1"
+                   required />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            İşlemi Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Hareket Geçmişi
+        </a>
+
+    </form>
+</div>

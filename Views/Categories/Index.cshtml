@@ -1,0 +1,302 @@
+﻿@model IEnumerable<StokEnvanter.Starter.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<style>
+    .category-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 30px;
+        border-radius: 18px;
+    }
+
+    .category-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .category-title h2 {
+        color: #17365d;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .category-title p {
+        color: #718096;
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .category-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn-category-back {
+        background: white;
+        color: #174a7e;
+        border: 1px solid #d5e0ef;
+        border-radius: 9px;
+        padding: 10px 16px;
+        font-weight: 600;
+    }
+
+        .btn-category-back:hover {
+            background: #e8f0fa;
+            color: #17365d;
+        }
+
+    .btn-category-add {
+        background: #174a7e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 16px;
+        font-weight: 600;
+    }
+
+        .btn-category-add:hover {
+            background: #12365d;
+            color: white;
+        }
+
+    .category-summary {
+        background: linear-gradient(135deg, #17365d, #2874ad);
+        color: white;
+        border-radius: 14px;
+        padding: 20px 24px;
+        margin-bottom: 22px;
+        box-shadow: 0 5px 15px rgba(23, 54, 93, 0.12);
+    }
+
+        .category-summary span {
+            display: block;
+            font-size: 14px;
+            opacity: 0.85;
+            margin-bottom: 5px;
+        }
+
+        .category-summary strong {
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+    .category-card {
+        background: white;
+        border-radius: 15px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .category-card-title {
+        color: #17365d;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .category-table {
+        margin-bottom: 0;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .category-table thead th {
+            background: #17365d;
+            color: white;
+            padding: 15px;
+            border: none;
+            font-weight: 600;
+        }
+
+            .category-table thead th:first-child {
+                border-radius: 9px 0 0 0;
+            }
+
+            .category-table thead th:last-child {
+                border-radius: 0 9px 0 0;
+            }
+
+        .category-table td {
+            padding: 16px 15px;
+            vertical-align: middle;
+            color: #35445a;
+            border-color: #edf1f6;
+        }
+
+        .category-table tbody tr:hover {
+            background: #f3f7fc;
+        }
+
+    .category-name {
+        color: #17365d;
+        font-weight: 700;
+    }
+
+    .category-label {
+        display: inline-block;
+        background: #e8f1fb;
+        color: #174a7e;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .btn-category-edit {
+        background: #fff4d9;
+        color: #9a6800;
+        border: 1px solid #f5dfaa;
+        border-radius: 7px;
+        padding: 7px 13px;
+        font-weight: 600;
+    }
+
+        .btn-category-edit:hover {
+            background: #ffe9b3;
+            color: #805600;
+        }
+
+    .btn-category-delete {
+        background: #fdeaea;
+        color: #bd3434;
+        border: 1px solid #f5cccc;
+        border-radius: 7px;
+        padding: 7px 13px;
+        font-weight: 600;
+    }
+
+        .btn-category-delete:hover {
+            background: #fbdada;
+            color: #a52222;
+        }
+
+    .category-empty {
+        text-align: center;
+        color: #718096;
+        padding: 30px 15px !important;
+    }
+
+    @@media (max-width: 576px) {
+        .category-page {
+            padding: 15px;
+        }
+
+        .category-header {
+            align-items: stretch;
+        }
+
+        .category-actions {
+            flex-direction: column;
+        }
+
+            .category-actions a {
+                text-align: center;
+            }
+
+        .category-card {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="category-page">
+
+        <div class="category-header">
+            <div class="category-title">
+                <h2>📁 Kategori Yönetimi</h2>
+                <p>Ürün kategorilerinizi buradan düzenleyebilirsiniz.</p>
+            </div>
+
+            <div class="category-actions">
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="btn btn-category-back">
+                    ← Ürün Listesine Dön
+                </a>
+
+                <a asp-action="Create"
+                   class="btn btn-category-add">
+                    + Yeni Kategori Ekle
+                </a>
+            </div>
+        </div>
+
+        @if (TempData["Mesaj"] != null)
+        {
+            <div class="alert alert-warning">
+                @TempData["Mesaj"]
+            </div>
+        }
+
+        <div class="category-summary">
+            <span>Toplam Kategori Sayısı</span>
+            <strong>@Model.Count()</strong>
+        </div>
+
+        <div class="category-card">
+
+            <div class="category-card-title">
+                Kayıtlı Kategoriler
+            </div>
+
+            <div class="table-responsive">
+                <table class="table category-table">
+                    <thead>
+                        <tr>
+                            <th>Kategori Adı</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var kategori in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="category-label">
+                                            @kategori.Name
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a asp-action="Edit"
+                                           asp-route-id="@kategori.Id"
+                                           class="btn btn-category-edit btn-sm">
+                                            Düzenle
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@kategori.Id"
+                                           class="btn btn-category-delete btn-sm">
+                                            Sil
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="2" class="category-empty">
+                                    Henüz kategori eklenmemiş.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>

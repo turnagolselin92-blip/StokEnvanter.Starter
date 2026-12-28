@@ -1,0 +1,154 @@
+﻿@model StokEnvanter.Starter.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Sil";
+}
+
+<style>
+    .delete-page {
+        max-width: 700px;
+        margin: 45px auto;
+    }
+
+    .delete-card {
+        background: white;
+        border-radius: 18px;
+        padding: 35px;
+        box-shadow: 0 8px 30px #17365d12;
+        border: 1px solid #edf1f7;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 75px;
+        height: 75px;
+        background: #fff0f0;
+        color: #dc3545;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        margin: 0 auto 20px;
+    }
+
+    .delete-title {
+        color: #17365d;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .delete-description {
+        color: #718096;
+        margin-bottom: 25px;
+    }
+
+    .product-info {
+        background: #f4f7fc;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: left;
+        margin-bottom: 25px;
+    }
+
+    .info-label {
+        color: #718096;
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        color: #17365d;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .warning-text {
+        background: #fff5f5;
+        color: #c53030;
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .action-area {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .delete-button {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 25px;
+        font-weight: bold;
+    }
+
+        .delete-button:hover {
+            background: #bd2130;
+        }
+
+    .cancel-button {
+        background: #edf1f7;
+        color: #34445a;
+        border-radius: 10px;
+        padding: 12px 25px;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+        .cancel-button:hover {
+            background: #dce4ef;
+            color: #17365d;
+        }
+</style>
+
+<div class="delete-page">
+    <div class="delete-card">
+
+        <div class="delete-icon">!</div>
+
+        <h2 class="delete-title">Ürünü Silmek İstiyor musunuz?</h2>
+
+        <p class="delete-description">
+            Aşağıdaki ürün silinmek üzere. Lütfen bilgileri kontrol edin.
+        </p>
+
+        <div class="product-info">
+            <div class="info-label">Ürün Adı</div>
+            <div class="info-value">@Model.Name</div>
+
+            <div class="info-label">Ürün Kodu</div>
+            <div class="info-value">@Model.Code</div>
+
+            <div class="info-label">Fiyat</div>
+            <div class="info-value">@Model.Price.ToString("N2") ₺</div>
+
+            <div class="info-label">Stok Miktarı</div>
+            <div class="info-value">@Model.StockQuantity</div>
+        </div>
+
+        <div class="warning-text">
+            Dikkat! Bu işlem onaylandığında ürün silinecektir.
+        </div>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="action-area">
+                <a asp-action="Index" class="cancel-button">
+                    Vazgeç
+                </a>
+
+                <button type="submit" class="delete-button">
+                    Evet, Sil
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>

@@ -1,0 +1,200 @@
+﻿@model StokEnvanter.Starter.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Detayları";
+}
+
+<style>
+    .product-details-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 35px 15px;
+        border-radius: 18px;
+    }
+
+    .product-details-card {
+        max-width: 850px;
+        margin: 20px auto;
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .details-header {
+        border-bottom: 1px solid #e8edf4;
+        padding-bottom: 20px;
+        margin-bottom: 25px;
+    }
+
+        .details-header h2 {
+            color: #17365d;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .details-header p {
+            color: #718096;
+            margin: 0;
+            font-size: 14px;
+        }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .detail-item {
+        background: #f7f9fc;
+        border: 1px solid #e8edf4;
+        border-radius: 11px;
+        padding: 18px;
+        min-height: 95px;
+    }
+
+        .detail-item span {
+            display: block;
+            color: #718096;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .detail-item strong {
+            color: #17365d;
+            font-size: 16px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-item.description {
+            grid-column: 1 / -1;
+        }
+
+        .detail-item.price strong {
+            color: #168052;
+            font-size: 20px;
+        }
+
+        .detail-item.stock strong {
+            color: #174a7e;
+            font-size: 20px;
+        }
+
+    .details-footer {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid #e8edf4;
+    }
+
+    .btn-details-back {
+        background: #174a7e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+        .btn-details-back:hover {
+            background: #12365d;
+            color: white;
+        }
+
+    @@media (max-width: 576px) {
+        .product-details-card {
+            padding: 20px;
+        }
+
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-item.description {
+            grid-column: auto;
+        }
+    }
+
+    .product-detail-image {
+        text-align: center;
+        margin-bottom: 25px;
+        padding: 15px;
+        background: #f7f9fc;
+        border: 1px solid #e8edf4;
+        border-radius: 14px;
+    }
+
+        .product-detail-image img {
+            max-width: 100%;
+            width: 320px;
+            max-height: 280px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+</style>
+
+<div class="container mt-4">
+    <div class="product-details-page">
+
+        <div class="product-details-card">
+
+            <div class="details-header">
+                <h2>📦 Ürün Detayları</h2>
+                <p>Seçtiğiniz ürüne ait tüm bilgileri buradan inceleyebilirsiniz.</p>
+            </div>
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="product-detail-image">
+                    <img src="@Model.ImagePath"
+                         alt="@Model.Name" />
+                </div>
+            }
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <span>Ürün Kodu</span>
+                    <strong>@Model.Code</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Ürün Adı</span>
+                    <strong>@Model.Name</strong>
+                </div>
+
+                <div class="detail-item description">
+                    <span>Açıklama</span>
+                    <strong>
+                        @(string.IsNullOrWhiteSpace(Model.Description)
+                            ? "Açıklama bulunmuyor."
+                            : Model.Description)
+                    </strong>
+                </div>
+
+                <div class="detail-item price">
+                    <span>Fiyat</span>
+                    <strong>@Model.Price.ToString("N2") TL</strong>
+                </div>
+
+                <div class="detail-item stock">
+                    <span>Stok Miktarı</span>
+                    <strong>@Model.StockQuantity adet</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Kategori</span>
+                    <strong>@(Model.Category?.Name ?? "Kategori belirtilmemiş")</strong>
+                </div>
+
+            </div>
+
+            <div class="details-footer">
+                <a asp-action="Index" class="btn btn-details-back">
+                    ← Ürün Listesine Dön
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>

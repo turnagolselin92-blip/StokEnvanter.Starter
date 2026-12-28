@@ -1,0 +1,13 @@
+# .NET derleme ve IDE
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Yerel SQLite çalışma dosyaları
+*.db-shm
+*.db-wal
+
+# İlk örnek veritabanı teslimde bilerek dahil edilmiştir: inventory.db

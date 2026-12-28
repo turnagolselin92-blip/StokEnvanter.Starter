@@ -1,0 +1,177 @@
+﻿@model StokEnvanter.Starter.Models.Category
+
+@{
+    ViewData["Title"] = "Kategori Sil";
+}
+
+<style>
+    .category-delete-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 35px 15px;
+        border-radius: 18px;
+    }
+
+    .category-delete-card {
+        max-width: 600px;
+        margin: 25px auto;
+        background: white;
+        padding: 35px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        text-align: center;
+    }
+
+    .category-delete-icon {
+        width: 65px;
+        height: 65px;
+        background: #fdeaea;
+        color: #bd3434;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin: 0 auto 20px;
+    }
+
+    .category-delete-card h2 {
+        color: #17365d;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .category-delete-description {
+        color: #718096;
+        margin-bottom: 25px;
+    }
+
+    .category-delete-warning {
+        background: #fff7e6;
+        border: 1px solid #f4d99c;
+        color: #8a620d;
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 22px;
+        font-size: 14px;
+    }
+
+    .category-name-box {
+        background: #f3f6fb;
+        border: 1px solid #e0e8f2;
+        border-radius: 10px;
+        padding: 17px;
+        margin-bottom: 25px;
+    }
+
+        .category-name-box span {
+            display: block;
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .category-name-box strong {
+            color: #17365d;
+            font-size: 19px;
+        }
+
+    .category-delete-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-category-delete-confirm {
+        background: #bd3434;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+    }
+
+        .btn-category-delete-confirm:hover {
+            background: #a52222;
+            color: white;
+        }
+
+    .btn-category-cancel {
+        background: #edf1f6;
+        color: #35445a;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 22px;
+        font-weight: 600;
+    }
+
+        .btn-category-cancel:hover {
+            background: #dfe7f1;
+            color: #17365d;
+        }
+
+    @@media (max-width: 576px) {
+        .category-delete-card {
+            padding: 23px;
+        }
+
+        .category-delete-buttons {
+            flex-direction: column;
+        }
+
+            .category-delete-buttons a,
+            .category-delete-buttons button {
+                width: 100%;
+            }
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="category-delete-page">
+
+        <div class="category-delete-card">
+
+            <div class="category-delete-icon">
+                🗑️
+            </div>
+
+            <h2>Kategori Sil</h2>
+
+            <p class="category-delete-description">
+                Kategori silme işlemini gerçekleştirmek üzeresiniz.
+            </p>
+
+            <div class="category-delete-warning">
+                <strong>⚠ Dikkat!</strong>
+                <br />
+                Bu kategoriyi silmek istediğinizden emin misiniz?
+                Bu işlem geri alınamaz.
+            </div>
+
+            <div class="category-name-box">
+                <span>Silinecek Kategori</span>
+                <strong>@Model.Name</strong>
+            </div>
+
+            <form asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="category-delete-buttons">
+                    <button type="submit"
+                            class="btn btn-category-delete-confirm">
+                        Evet, Sil
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-category-cancel">
+                        Vazgeç
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

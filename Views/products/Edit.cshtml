@@ -1,0 +1,288 @@
+﻿@model StokEnvanter.Starter.Models.Product
+
+@{
+    ViewData["Title"] = "Ürün Düzenle";
+}
+
+<style>
+    .edit-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 30px;
+        border-radius: 18px;
+        max-width: 1100px;
+        margin: 25px auto;
+    }
+
+    .page-heading {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .heading-icon {
+        width: 58px;
+        height: 58px;
+        background: #e8f1fb;
+        color: #174a7e;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+    }
+
+    .page-heading h2 {
+        color: #17365d;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .page-heading p {
+        color: #718096;
+        margin: 6px 0 0;
+        font-size: 14px;
+    }
+
+    .edit-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+        color: #17365d;
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #e8edf4;
+    }
+
+    .form-label {
+        color: #34445a;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #d8e2ef;
+        border-radius: 9px;
+        padding: 12px 14px;
+        background-color: #fbfcfe;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: white;
+            border-color: #2874ad;
+            box-shadow: 0 0 0 3px rgba(40, 116, 173, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #a0aec0;
+        }
+
+    .action-area {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 25px;
+        padding-top: 22px;
+        border-top: 1px solid #e8edf4;
+    }
+
+    .save-button {
+        background: #174a7e;
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 12px 22px;
+        font-weight: 600;
+    }
+
+        .save-button:hover {
+            background: #12365d;
+            color: white;
+        }
+
+    .cancel-button {
+        background: #edf1f6;
+        color: #35445a;
+        border-radius: 9px;
+        padding: 12px 22px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .cancel-button:hover {
+            background: #dfe7f1;
+            color: #17365d;
+            text-decoration: none;
+        }
+
+    @@media (max-width: 600px) {
+        .edit-page {
+            padding: 15px;
+        }
+
+        .edit-card {
+            padding: 20px;
+        }
+
+        .action-area {
+            flex-direction: column;
+        }
+
+        .save-button,
+        .cancel-button {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="edit-page">
+
+    <div class="page-heading">
+        <div class="heading-icon">✏️</div>
+
+        <div>
+            <h2>Ürün Düzenleme</h2>
+            <p>Ürün bilgilerini kolayca güncelleyebilirsiniz.</p>
+        </div>
+    </div>
+
+    <div class="edit-card">
+
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <h5 class="section-title">📦 Genel Ürün Bilgileri</h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Code" class="form-label">Ürün Kodu</label>
+                    <input asp-for="Code" class="form-control"
+                           placeholder="Örn: URN-001" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Name" class="form-label">Ürün Adı</label>
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Ürün adını giriniz" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label asp-for="Description" class="form-label">
+                        Ürün Açıklaması
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Ürün hakkında bilgi giriniz"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <h5 class="section-title mt-4">📊 Fiyat ve Stok Bilgileri</h5>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Price" class="form-label">
+                        Ürün Fiyatı (₺)
+                    </label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           class="form-control" />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="StockQuantity" class="form-label">
+                        Stok Miktarı
+                    </label>
+
+                    <input asp-for="StockQuantity"
+                           type="number"
+                           min="0"
+                           step="1"
+                           class="form-control" />
+
+                    <span asp-validation-for="StockQuantity"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-12 mb-3">
+                    <label asp-for="CategoryId" class="form-label">
+                        Ürün Kategorisi
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))">
+                    </select>
+
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+            <div class="col-12 mb-3">
+                <label class="form-label">Ürün Fotoğrafı</label>
+
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mb-3">
+                        <img src="@Model.ImagePath"
+                             alt="@Model.Name"
+                             style="width:120px; height:120px; object-fit:cover; border-radius:10px;" />
+                    </div>
+                }
+
+                <input type="file"
+                       name="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+
+                <small class="text-muted">
+                    Yeni fotoğraf seçmezseniz mevcut fotoğraf korunur.
+                </small>
+            </div>
+
+            <div class="action-area">
+
+                <a asp-action="Index" class="cancel-button">
+                    Vazgeç
+                </a>
+
+                <button type="submit" class="save-button">
+                    ✓ Değişiklikleri Kaydet
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>

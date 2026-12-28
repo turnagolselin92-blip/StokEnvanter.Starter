@@ -1,0 +1,350 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap / Kayıt Ol";
+    Layout = null;
+    var activeTab = ViewBag.ActiveTab as string ?? "login";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stok Yönetimi - Giriş</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: grid;
+                place-items: center;
+                padding: 20px;
+                background: linear-gradient(135deg, #e8eefb, #d5e3f5);
+                color: #17365d;
+                font-family: Arial, sans-serif;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 440px;
+                background: white;
+                border: 1px solid #d5dfed;
+                border-radius: 16px;
+                padding: 35px 30px;
+                box-shadow: 0 8px 28px rgba(23, 54, 93, 0.12);
+            }
+
+            .logo {
+                width: 60px;
+                height: 60px;
+                margin: 0 auto 18px;
+                display: grid;
+                place-items: center;
+                background: #17365d;
+                color: white;
+                border-radius: 14px;
+                font-size: 27px;
+                font-weight: bold;
+            }
+
+            .heading {
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 25px;
+                margin: 0 0 10px;
+                color: #17365d;
+            }
+
+            .sub {
+                color: #64748b;
+                margin-bottom: 28px;
+                font-size: 14px;
+            }
+
+            .tabs {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                background: #f1f5fb;
+                border-radius: 9px;
+                padding: 5px;
+                margin-bottom: 25px;
+            }
+
+            .tab {
+                padding: 12px;
+                border: none;
+                background: transparent;
+                color: #64748b;
+                font-weight: bold;
+                border-radius: 7px;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+                .tab.active {
+                    background: #17365d;
+                    color: white;
+                    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+                }
+
+            .field {
+                margin-bottom: 18px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 7px;
+                font-weight: 600;
+                font-size: 14px;
+                color: #17365d;
+            }
+
+            input:not([type="checkbox"]) {
+                width: 100%;
+                padding: 13px;
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                font-size: 15px;
+                outline: none;
+                transition: 0.2s;
+            }
+
+            input:focus {
+                border-color: #174a7e;
+                box-shadow: 0 0 0 3px rgba(23, 74, 126, 0.10);
+            }
+
+            .submit {
+                width: 100%;
+                padding: 14px;
+                background: #17365d;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: 0.2s;
+            }
+
+                .submit:hover {
+                    background: #174a7e;
+                }
+
+            .hidden {
+                display: none;
+            }
+
+            .error {
+                color: #b3261e;
+                background: #fff0ef;
+                border: 1px solid #f3c5c2;
+                padding: 11px;
+                border-radius: 7px;
+                margin-bottom: 18px;
+                font-size: 14px;
+            }
+
+            .check {
+                margin: 16px 0 20px;
+            }
+
+                .check label {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    font-weight: normal;
+                    color: #475569;
+                }
+
+                .check input {
+                    accent-color: #17365d;
+                }
+
+            .password-box {
+                display: flex;
+                gap: 7px;
+            }
+
+                .password-box input {
+                    flex: 1;
+                    min-width: 0;
+                }
+
+                .password-box button {
+                    border: none;
+                    background: #e8eefb;
+                    color: #17365d;
+                    border-radius: 8px;
+                    padding: 0 13px;
+                    cursor: pointer;
+                    font-weight: 600;
+                }
+
+                    .password-box button:hover {
+                        background: #d5e3f5;
+                    }
+
+            .footer {
+                text-align: center;
+                margin-top: 23px;
+                color: #94a3b8;
+                font-size: 12px;
+            }
+
+            @@media (max-width: 480px) {
+                .card {
+                    padding: 28px 20px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+
+        <div class="heading">
+            <div class="logo">S</div>
+            <h1 id="title">Hesabına giriş yap</h1>
+            <p class="sub" id="subtitle">
+                E-posta adresin ve şifrenle devam et.
+            </p>
+        </div>
+
+        <div class="tabs">
+            <button type="button" id="loginTab" class="tab"
+                    onclick="showTab('login')">
+                Giriş yap
+            </button>
+
+            <button type="button" id="registerTab" class="tab"
+                    onclick="showTab('register')">
+                Kayıt ol
+            </button>
+        </div>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="error">@ViewBag.Error</p>
+        }
+
+        <form id="loginForm" method="post" action="/Account/Login">
+            @Html.AntiForgeryToken()
+
+            <div class="field">
+                <label>E-posta</label>
+                <input type="email" name="email" required />
+            </div>
+
+            <div class="field">
+                <label>Şifre</label>
+                <div class="password-box">
+                    <input type="password" id="loginPassword"
+                           name="password" required />
+                    <button type="button"
+                            onclick="togglePassword('loginPassword', this)">
+                        Göster
+                    </button>
+                </div>
+            </div>
+
+            <div class="check">
+                <label>
+                    <input type="checkbox" name="rememberMe" value="true" />
+                    Beni hatırla
+                </label>
+            </div>
+
+            <button class="submit" type="submit">Giriş yap</button>
+        </form>
+
+        <form id="registerForm" method="post"
+              action="/Account/Register" class="hidden">
+            @Html.AntiForgeryToken()
+
+            <div class="field">
+                <label>Ad soyad</label>
+                <input type="text" name="name" required />
+            </div>
+
+            <div class="field">
+                <label>E-posta</label>
+                <input type="email" name="email" required />
+            </div>
+
+            <div class="field">
+                <label>Şifre</label>
+                <div class="password-box">
+                    <input type="password" id="registerPassword"
+                           name="password" required minlength="8" />
+                    <button type="button"
+                            onclick="togglePassword('registerPassword', this)">
+                        Göster
+                    </button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Şifre tekrar</label>
+                <input type="password" name="password2"
+                       required minlength="8" />
+            </div>
+
+            <div class="check">
+                <label>
+                    <input type="checkbox" name="terms" value="true" required />
+                    Kullanım koşullarını kabul ediyorum.
+                </label>
+            </div>
+
+            <button class="submit" type="submit">
+                Hesap oluştur
+            </button>
+        </form>
+
+        <div class="footer">
+            Stok Yönetim Sistemi
+        </div>
+
+    </main>
+
+    <script>
+            function showTab(tab) {
+                const login = tab === 'login';
+
+                document.getElementById('loginForm').classList.toggle('hidden', !login);
+                document.getElementById('registerForm').classList.toggle('hidden', login);
+
+                document.getElementById('loginTab').classList.toggle('active', login);
+                document.getElementById('registerTab').classList.toggle('active', !login);
+
+                document.getElementById('title').textContent =
+                    login ? 'Hesabına giriş yap' : 'Hesap oluştur';
+
+                document.getElementById('subtitle').textContent =
+                    login
+                        ? 'E-posta adresin ve şifrenle devam et.'
+                        : 'Yeni hesabını oluştur.';
+            }
+
+            function togglePassword(id, button) {
+                const input = document.getElementById(id);
+
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.textContent = 'Gizle';
+                } else {
+                    input.type = 'password';
+                    button.textContent = 'Göster';
+                }
+            }
+
+            showTab('@activeTab');
+    </script>
+</body>
+</html>

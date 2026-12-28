@@ -1,0 +1,208 @@
+﻿@model StokEnvanter.Starter.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Ürün Ekle";
+}
+
+<style>
+    .create-page {
+        background: #f3f6fb;
+        min-height: 80vh;
+        padding: 30px;
+        border-radius: 14px;
+    }
+
+    .create-card {
+        max-width: 750px;
+        margin: 0 auto;
+        background: white;
+        padding: 30px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(23, 54, 93, 0.09);
+    }
+
+    .create-title {
+        color: #17365d;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .create-subtitle {
+        color: #64748b;
+        margin-bottom: 28px;
+    }
+
+    .form-label {
+        color: #17365d;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 11px;
+    }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #174a7e;
+            box-shadow: 0 0 0 3px rgba(23, 74, 126, 0.10);
+        }
+
+    .create-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+
+    .btn-save {
+        background: #17365d;
+        color: white;
+        border: none;
+        padding: 11px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .btn-save:hover {
+            background: #174a7e;
+            color: white;
+        }
+
+    .btn-back {
+        background: #e2e8f0;
+        color: #17365d;
+        padding: 11px 24px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-back:hover {
+            background: #cbd5e1;
+            color: #17365d;
+        }
+
+    @@media (max-width: 576px) {
+        .create-page {
+            padding: 15px;
+        }
+
+        .create-card {
+            padding: 20px;
+        }
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="create-page">
+
+        <div class="create-card">
+
+            <h2 class="create-title">Yeni Ürün Ekle</h2>
+
+            <p class="create-subtitle">
+                Ürün bilgilerini doldurarak stok sistemine yeni ürün ekleyebilirsiniz.
+            </p>
+
+            <form asp-controller="Products"
+                  asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Code" class="form-label">
+                        Ürün Kodu
+                    </label>
+                    <input asp-for="Code" class="form-control"
+                           placeholder="Ürün kodunu giriniz" />
+                    <span asp-validation-for="Code"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">
+                        Ürün Adı
+                    </label>
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Ürün adını giriniz" />
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label">
+                        Açıklama
+                    </label>
+                    <input asp-for="Description" class="form-control"
+                           placeholder="Ürün açıklaması giriniz" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label">
+                        Fiyat
+                    </label>
+                    <input asp-for="Price" class="form-control"
+                           placeholder="Ürün fiyatını giriniz" />
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="StockQuantity" class="form-label">
+                        Stok Miktarı
+                    </label>
+                    <input asp-for="StockQuantity" class="form-control"
+                           placeholder="Stok miktarını giriniz" />
+                    <span asp-validation-for="StockQuantity"
+                          class="text-danger"></span>
+                </div>
+                <!--Ürün Fotoğrafı-->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Ürün Fotoğrafı
+                    </label>
+                    <input type="file"
+                        name="imageFile"
+                        class="form-control"
+                        accept="image/*"/>
+                        <small class="text-muted">
+                            Ürüne ait bir fotoğraf seçebilirsiniz.
+                        </small>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CategoryId" class="form-label">
+                        Kategori
+                    </label>
+
+                    <select asp-for="CategoryId"
+                            class="form-select"
+                            asp-items="@(new SelectList(ViewBag.Categories, "Id", "Name"))">
+                        <option value="">Kategori seçiniz</option>
+                    </select>
+                    <span asp-validation-for="CategoryId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="create-buttons">
+                    <button type="submit" class="btn-save">
+                        Ürünü Kaydet
+                    </button>
+
+                    <a asp-action="Index" class="btn-back">
+                        Geri Dön
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
